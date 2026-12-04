@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  --couleur-principale: #173b63;
+  --couleur-accent: #ef7c35;
+  --couleur-fond: #f4f7fb;
+  --couleur-texte: #1d2939;
+  --couleur-secondaire: #667085;
+  --couleur-bordure: #d7dfeb;
+  --espace-1: 0.5rem;
+  --espace-2: 1rem;
+  --espace-3: 1.5rem;
+  --espace-4: 2rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--couleur-principale);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.info,
+.alerte-erreur,
+.succes {
+  padding: var(--espace-2);
+  border-radius: 0.5rem;
+}
+
+.info {
+  background: #e8f1fb;
+  color: #173b63;
+}
+
+.alerte-erreur {
+  background: #fff0ef;
+  color: #a4261a;
+}
+
+.succes {
+  background: #e8f7ed;
+  color: #17663a;
+}
+
+@media (min-width: 48rem) {
+  .conteneur {
+    width: min(100% - 3rem, 72rem);
+  }
+}

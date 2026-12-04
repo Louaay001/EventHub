@@ -21,6 +21,13 @@ export const routes: Routes = [
     canActivate: [authGuard],
     title: 'Réservation',
   },
+  {
+    path: 'mes-reservations',
+    loadComponent: () =>
+      import('./pages/mes-reservations/mes-reservations').then((m) => m.MesReservations),
+    canActivate: [authGuard],
+    title: 'Mes réservations',
+  },
   // Les autres routes seront ajoutees ici.
   {
     path: '**',

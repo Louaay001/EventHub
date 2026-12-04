@@ -1,0 +1,45 @@
+h1 {
+  color: var(--couleur-principale);
+}
+
+.liste-reservations {
+  display: grid;
+  gap: 1rem;
+}
+
+.reservation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.7rem;
+  background: white;
+}
+
+.reservation h2,
+.reservation p {
+  margin-block: 0.2rem;
+}
+
+.reservation h2 {
+  color: var(--couleur-principale);
+  font-size: 1.2rem;
+}
+
+button {
+  flex: 0 0 auto;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #a4261a;
+  border-radius: 0.4rem;
+  background: white;
+  color: #a4261a;
+}
+
+@media (max-width: 35rem) {
+  .reservation {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

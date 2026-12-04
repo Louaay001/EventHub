@@ -1,0 +1,23 @@
+<section class="conteneur">
+  <h1>Mes réservations</h1>
+  <div class="liste-reservations">
+    @for (ligne of liste(); track ligne.reservation.id) {
+      <article class="reservation">
+        @if (ligne.evenement; as evenement) {
+          <div>
+            <h2>{{ evenement.titre }}</h2>
+            <p>{{ evenement.date | date: 'EEE d MMM y, HH:mm' }}</p>
+            <p>{{ ligne.reservation.nbPlaces }} place(s) réservée(s)</p>
+            <p>Réservé le {{ ligne.reservation.dateReservation | date: 'd MMM y, HH:mm' }}</p>
+          </div>
+        } @else {
+          <p>Événement supprimé</p>
+        }
+        <button type="button" (click)="annuler(ligne.reservation.id)">Annuler</button>
+      </article>
+    } @empty {
+      <p class="info">Vous n'avez aucune réservation.</p>
+      <a routerLink="/evenements">Découvrir les événements</a>
+    }
+  </div>
+</section>

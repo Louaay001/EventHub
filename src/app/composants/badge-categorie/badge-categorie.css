@@ -1,0 +1,31 @@
+:host {
+  display: inline-block;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.atelier {
+  background: #e4f2ff;
+  color: #155b91;
+}
+
+.conference {
+  background: #f0e9ff;
+  color: #6042a0;
+}
+
+.competition {
+  background: #fff0df;
+  color: #a64e0b;
+}
+
+.sortie {
+  background: #e5f6ea;
+  color: #287044;
+}

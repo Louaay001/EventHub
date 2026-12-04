@@ -1,0 +1,18 @@
+<section class="conteneur">
+  <header class="intro">
+    <p class="surtitre">La vie étudiante, en mouvement</p>
+    <h1>Événements à venir</h1>
+    <p>Découvrez les activités organisées par les clubs de l'ISET.</p>
+  </header>
+  <p class="favoris">Favoris : {{ favoris().length }}</p>
+  <div class="grille-evenements">
+    @for (e of evenements.evenements(); track e.id) {
+      <app-carte-evenement
+        [evenement]="e"
+        (favori)="basculerFavori($event)"
+      />
+    } @empty {
+      <p>Aucun événement ne correspond à votre recherche</p>
+    }
+  </div>
+</section>

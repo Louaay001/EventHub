@@ -1,0 +1,31 @@
+.intro {
+  margin-bottom: 1.5rem;
+}
+
+.intro h1 {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--couleur-principale);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.intro p {
+  margin-block: 0.4rem;
+}
+
+.surtitre {
+  color: var(--couleur-accent);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.favoris {
+  margin-block: 1rem;
+  font-weight: 700;
+}
+
+.grille-evenements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}

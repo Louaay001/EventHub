@@ -2,20 +2,20 @@
   <div class="conteneur contenu-barre">
     <a class="marque" routerLink="/evenements">EventHub</a>
     <nav aria-label="Navigation principale">
-      <a routerLink="/evenements" routerLinkActive="actif">Evenements</a>
+      <a routerLink="/evenements" routerLinkActive="actif">Événements</a>
       @if (session.connecte()) {
         <a routerLink="/mes-reservations" routerLinkActive="actif">
-          Mes reservations ({{ reservations.nombre() }})
+          Mes réservations ({{ reservations.nombre() }})
         </a>
       }
       @if (session.estOrganisateur()) {
-        <a routerLink="/organisateur/nouveau" routerLinkActive="actif">Nouvel evenement</a>
+        <a routerLink="/organisateur/nouveau" routerLinkActive="actif">Nouvel événement</a>
       }
     </nav>
     <div class="compte">
       @if (session.connecte()) {
         <span>{{ session.utilisateur()?.nom }}</span>
-        <button type="button" (click)="deconnecter()">Deconnexion</button>
+        <button type="button" (click)="deconnecter()">Déconnexion</button>
       } @else {
         <a routerLink="/connexion">Connexion</a>
       }

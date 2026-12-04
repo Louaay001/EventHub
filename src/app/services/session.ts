@@ -1,23 +1,22 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { Utilisateur } from '../modeles/utilisateur';
 
-const COMPTES = [
-  {
-    email: 'etudiant@iset.tn',
-    motDePasse: 'etudiant123',
-    nom: 'Amine Ben Salah',
-    role: 'etudiant',
-  },
-  {
-    email: 'club@iset.tn',
-    motDePasse: 'club123',
-    nom: 'Sarra Mansour',
-    role: 'organisateur',
-  },
-] as const;
-
 @Injectable({ providedIn: 'root' })
 export class Session {
+  private readonly comptes = [
+    {
+      email: 'etudiant@iset.tn',
+      motDePasse: 'etudiant123',
+      nom: 'Amine Ben Salah',
+      role: 'etudiant',
+    },
+    {
+      email: 'club@iset.tn',
+      motDePasse: 'club123',
+      nom: 'Sarra Mansour',
+      role: 'organisateur',
+    },
+  ] as const;
   private readonly _utilisateur = signal<Utilisateur | null>(null);
   readonly utilisateur = this._utilisateur.asReadonly();
   readonly connecte = computed(() => this._utilisateur() !== null);
@@ -25,7 +24,7 @@ export class Session {
   readonly estOrganisateur = computed(() => this._utilisateur()?.role === 'organisateur');
 
   connecter(email: string, motDePasse: string): boolean {
-    const compte = COMPTES.find(
+    const compte = this.comptes.find(
       (c) => c.email === email && c.motDePasse === motDePasse,
     );
     if (!compte) {

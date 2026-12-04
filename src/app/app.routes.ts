@@ -5,7 +5,7 @@ import { organisateurGuard } from './guards/organisateur-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'evenements', pathMatch: 'full' },
-  { path: 'evenements', component: Liste, title: 'Evenements' },
+  { path: 'evenements', component: Liste, title: 'Événements' },
   {
     path: 'evenements/:id',
     loadComponent: () => import('./pages/detail/detail').then((m) => m.Detail),
@@ -36,7 +36,7 @@ export const routes: Routes = [
     canActivate: [authGuard, organisateurGuard],
     title: 'Nouvel événement',
   },
-  // Les autres routes seront ajoutees ici.
+  // Routes spécifiques avant la route de secours.
   {
     path: '**',
     loadComponent: () => import('./pages/introuvable/introuvable').then((m) => m.Introuvable),

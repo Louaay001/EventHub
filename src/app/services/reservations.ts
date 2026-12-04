@@ -28,10 +28,14 @@ export class Reservations {
   ajouter(
     donnees: Omit<Reservation, 'id' | 'email' | 'dateReservation'>,
   ): Reservation {
+    const email = this.session.utilisateur()?.email;
+    if (!email) {
+      throw new Error('Une session connectée est nécessaire pour réserver.');
+    }
     const reservation: Reservation = {
       ...donnees,
       id: Math.max(0, ...this._liste().map((r) => r.id)) + 1,
-      email: this.session.utilisateur()?.email ?? '',
+      email,
       dateReservation: new Date(),
     };
     this._liste.update((liste) => [...liste, reservation]);

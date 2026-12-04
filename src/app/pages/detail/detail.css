@@ -1,0 +1,55 @@
+.detail {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.9rem;
+  background: white;
+}
+
+h1 {
+  margin-bottom: 0.35rem;
+  color: var(--couleur-principale);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.club {
+  color: var(--couleur-principale);
+  font-weight: 700;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.4fr) 1fr;
+  gap: 0.5rem 1rem;
+  margin-block: 1.5rem;
+}
+
+dt {
+  color: var(--couleur-secondaire);
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+}
+
+.capacite {
+  width: 100%;
+  height: 1rem;
+  accent-color: var(--couleur-accent);
+}
+
+.places {
+  font-weight: 700;
+}
+
+.bouton {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.45rem;
+  background: var(--couleur-principale);
+  color: white;
+  text-decoration: none;
+}

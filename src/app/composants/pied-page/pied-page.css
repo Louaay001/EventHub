@@ -1,0 +1,6 @@
+.pied {
+  padding-block: 1.25rem;
+  background: var(--couleur-principale);
+  color: white;
+  text-align: center;
+}

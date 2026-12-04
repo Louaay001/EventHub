@@ -1,1 +1,9 @@
-<router-outlet />
+<app-en-tete />
+<main>
+  <router-outlet />
+</main>
+@defer (on viewport) {
+  <app-pied-page />
+} @placeholder {
+  <div class="pied-page-placeholder"></div>
+}

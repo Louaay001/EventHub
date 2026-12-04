@@ -1,0 +1,14 @@
+:host {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding-block: 2rem;
+}
+
+.pied-page-placeholder {
+  min-height: 4rem;
+}

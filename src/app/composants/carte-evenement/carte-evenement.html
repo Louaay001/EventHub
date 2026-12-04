@@ -10,5 +10,6 @@
   <p>{{ evenement().date | date: 'EEE d MMM y, HH:mm' }}</p>
   <p>{{ evenement().lieu }}</p>
   <p>{{ evenement().gratuit ? 'Gratuit' : 'Payant' }}</p>
+  <p class="places">{{ placesRestantes(evenement()) | etatPlaces }}</p>
   <button type="button" (click)="favori.emit(evenement())">Ajouter aux favoris</button>
 </article>

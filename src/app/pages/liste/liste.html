@@ -5,8 +5,36 @@
     <p>Découvrez les activités organisées par les clubs de l'ISET.</p>
   </header>
   <p class="favoris">Favoris : {{ favoris().length }}</p>
+  <div class="filtres">
+    <label>
+      Rechercher par titre ou club
+      <input type="search" [(ngModel)]="recherche" />
+    </label>
+    <label>
+      Catégorie
+      <select [value]="categorie()" (change)="changerCategorie($event)">
+        <option value="">Toutes</option>
+        <option value="atelier">Atelier</option>
+        <option value="conference">Conférence</option>
+        <option value="competition">Compétition</option>
+        <option value="sortie">Sortie</option>
+      </select>
+    </label>
+    <label>
+      Trier par
+      <select [value]="tri()" (change)="changerTri($event)">
+        <option value="dateAsc">Date : bientôt d'abord</option>
+        <option value="dateDesc">Date : plus tard d'abord</option>
+        <option value="placesAsc">Places : moins de places</option>
+        <option value="placesDesc">Places : plus de places</option>
+      </select>
+    </label>
+  </div>
   <div class="grille-evenements">
-    @for (e of evenements.evenements(); track e.id) {
+    @for (
+      e of evenements.evenements() | filtreEvenements: recherche : categorie() | triEvenements: tri();
+      track e.id
+    ) {
       <app-carte-evenement
         [evenement]="e"
         (favori)="basculerFavori($event)"

@@ -24,6 +24,30 @@
   font-weight: 700;
 }
 
+.filtres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filtres label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--couleur-secondaire);
+  font-weight: 700;
+}
+
+.filtres input,
+.filtres select {
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.4rem;
+  background: white;
+  color: var(--couleur-texte);
+}
+
 .grille-evenements {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));

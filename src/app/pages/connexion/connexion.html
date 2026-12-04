@@ -1,0 +1,28 @@
+<section class="conteneur">
+  <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="connecter()">
+    <h1>Connexion</h1>
+    <p>Connectez-vous pour réserver une activité.</p>
+
+    <label for="email">Adresse courriel</label>
+    <input id="email" type="email" formControlName="email" autocomplete="username" />
+    @if (formulaire.controls.email.invalid && formulaire.controls.email.touched) {
+      <p class="alerte-erreur">Saisissez une adresse courriel valide.</p>
+    }
+
+    <label for="motDePasse">Mot de passe</label>
+    <input
+      id="motDePasse"
+      type="password"
+      formControlName="motDePasse"
+      autocomplete="current-password"
+    />
+    @if (formulaire.controls.motDePasse.invalid && formulaire.controls.motDePasse.touched) {
+      <p class="alerte-erreur">Le mot de passe est obligatoire.</p>
+    }
+    @if (erreur()) {
+      <p class="alerte-erreur">{{ erreur() }}</p>
+    }
+    <button type="submit">Se connecter</button>
+    <p class="info">Comptes de démonstration : etudiant&#64;iset.tn / etudiant123 et club&#64;iset.tn / club123.</p>
+  </form>
+</section>

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Liste } from './pages/liste/liste';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'evenements', pathMatch: 'full' },
@@ -8,6 +9,11 @@ export const routes: Routes = [
     path: 'evenements/:id',
     loadComponent: () => import('./pages/detail/detail').then((m) => m.Detail),
     title: "Détail de l'événement",
+  },
+  {
+    path: 'connexion',
+    loadComponent: () => import('./pages/connexion/connexion').then((m) => m.Connexion),
+    title: 'Connexion',
   },
   // Les autres routes seront ajoutees ici.
   {

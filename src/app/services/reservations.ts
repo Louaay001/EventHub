@@ -8,6 +8,7 @@ export class Reservations {
   private readonly session = inject(Session);
   private readonly evenements = inject(Evenements);
   private readonly _liste = signal<Reservation[]>(this.charger());
+  // Les composants lisent l'état partagé et passent par les méthodes du service pour le modifier.
   readonly liste = this._liste.asReadonly();
   readonly mesReservations = computed(() => {
     const email = this.session.utilisateur()?.email;

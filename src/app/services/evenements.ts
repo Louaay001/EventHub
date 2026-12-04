@@ -5,6 +5,7 @@ import { Evenement } from '../modeles/evenement';
 @Injectable({ providedIn: 'root' })
 export class Evenements {
   private readonly _evenements = signal<Evenement[]>(this.charger());
+  // Les composants lisent l'état; seules les méthodes du service le modifient.
   readonly evenements = this._evenements.asReadonly();
 
   constructor() {

@@ -18,6 +18,7 @@ export class Session {
     },
   ] as const;
   private readonly _utilisateur = signal<Utilisateur | null>(null);
+  // Les composants peuvent lire l'utilisateur sans modifier l'état de session.
   readonly utilisateur = this._utilisateur.asReadonly();
   readonly connecte = computed(() => this._utilisateur() !== null);
   readonly role = computed(() => this._utilisateur()?.role ?? null);
